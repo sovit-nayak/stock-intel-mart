@@ -1,0 +1,48 @@
+name: dbt CI
+
+on:
+  pull_request:
+    branches: [dev, main]
+
+jobs:
+  dbt-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dbt
+        run: pip install dbt-bigquery
+
+      - name: Write service account key
+        run: echo "${{ secrets.GCP_SA_KEY }}" > /tmp/sa.json
+
+      - name: Write profiles.yml
+        run: |
+          mkdir -p ~/.dbt
+          cat <<EOF > ~/.dbt/profiles.yml
+          stock_intel_mart:
+            target: ci
+            outputs:
+              ci:
+                type: bigquery
+                method: service-account
+                project: ${{ secrets.GCP_PROJECT_ID }}
+                dataset: stock_intel_ci
+                threads: 4
+                keyfile: /tmp/sa.json
+                location: US
+          EOF
+
+      - name: dbt deps
+        run: dbt deps --project-dir dbt
+
+      - name: dbt seed
+        run: dbt seed --project-dir dbt
+
+      - name: dbt build (run + test)
+        run: dbt build --project-dir dbt

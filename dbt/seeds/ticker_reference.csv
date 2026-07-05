@@ -1,0 +1,9 @@
+ticker,company_name,sector,exchange,currency,is_benchmark
+SPY,SPDR S&P 500 ETF Trust,Broad Market,NYSEARCA,USD,true
+AAPL,Apple Inc.,Technology,NASDAQ,USD,false
+MSFT,Microsoft Corporation,Technology,NASDAQ,USD,false
+GOOGL,Alphabet Inc.,Technology,NASDAQ,USD,false
+AMZN,Amazon.com Inc.,Consumer Discretionary,NASDAQ,USD,false
+NVDA,NVIDIA Corporation,Technology,NASDAQ,USD,false
+JPM,JPMorgan Chase & Co.,Financials,NYSE,USD,false
+XOM,Exxon Mobil Corporation,Energy,NYSE,USD,false

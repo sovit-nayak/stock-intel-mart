@@ -1,0 +1,4 @@
+indicator_code,indicator_name,frequency,unit
+FEDFUNDS,Federal Funds Effective Rate,daily,percent
+CPIAUCSL,Consumer Price Index for All Urban Consumers,monthly,index
+UNRATE,Unemployment Rate,monthly,percent

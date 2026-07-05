@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: dim_ticker
+    description: Conformed ticker dimension, includes SPY as market benchmark
+    columns:
+      - name: ticker
+        tests:
+          - not_null
+          - unique
+
+  - name: fct_stock_prices
+    description: One row per ticker per intraday pull, with calculated returns and signals
+    columns:
+      - name: ticker
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_ticker')
+              field: ticker
+      - name: close_price
+        tests:
+          - not_null
+
+  - name: fct_ticker_daily_summary
+    description: One row per ticker per day, joining price behavior with macro indicators
+    columns:
+      - name: ticker
+        tests:
+          - not_null
+      - name: price_date
+        tests:
+          - not_null

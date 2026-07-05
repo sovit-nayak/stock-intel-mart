@@ -1,0 +1,24 @@
+# dbt
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+profiles.yml
+
+# secrets
+*.json
+!dbt/seeds/*.json
+.env
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# airflow
+airflow.db
+airflow-webserver.pid
+logs/
+
+# os
+.DS_Store

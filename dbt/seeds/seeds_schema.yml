@@ -1,0 +1,21 @@
+version: 2
+
+seeds:
+  - name: ticker_reference
+    description: Static dimension of tracked tickers, including SPY as market benchmark
+    columns:
+      - name: ticker
+        tests:
+          - not_null
+          - unique
+      - name: sector
+        tests:
+          - not_null
+
+  - name: macro_indicator_reference
+    description: Static reference of tracked FRED macro indicator codes
+    columns:
+      - name: indicator_code
+        tests:
+          - not_null
+          - unique

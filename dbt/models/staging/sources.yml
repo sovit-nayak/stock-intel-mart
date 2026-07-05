@@ -1,0 +1,42 @@
+version: 2
+
+sources:
+  - name: raw_stock_prices
+    database: your-gcp-project-id
+    schema: fivetran_stock_prices
+    tables:
+      - name: prices
+        description: Raw intraday OHLCV data landed by Fivetran from Alpha Vantage/Twelve Data
+        loaded_at_field: _fivetran_synced
+        freshness:
+          warn_after: {count: 2, period: hour}
+          error_after: {count: 6, period: hour}
+        columns:
+          - name: ticker
+            tests:
+              - not_null
+          - name: price_timestamp
+            tests:
+              - not_null
+
+  - name: raw_macro_indicators
+    database: your-gcp-project-id
+    schema: fivetran_fred
+    tables:
+      - name: indicators
+        description: Raw macro indicator series landed by Fivetran from FRED
+        loaded_at_field: _fivetran_synced
+        freshness:
+          warn_after: {count: 2, period: day}
+          error_after: {count: 7, period: day}
+
+  - name: raw_crypto_prices
+    database: your-gcp-project-id
+    schema: fivetran_coingecko
+    tables:
+      - name: prices
+        description: Raw crypto reference prices landed by Fivetran from CoinGecko
+        loaded_at_field: _fivetran_synced
+        freshness:
+          warn_after: {count: 2, period: hour}
+          error_after: {count: 6, period: hour}
